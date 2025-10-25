@@ -1,26 +1,34 @@
 import { supabase } from "./config.js";
+
 // signUp
 const signUp = document.getElementById("signup");
 
 signUp.addEventListener("click", async (e) => {
-    e.preventDefault();
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
   e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  // Manual validation
+  if (!name || !email || !password) {
+    alert("Please fill in all fields (name, email, and password).");
+    return;
+  }
+
   const { data, error } = await supabase.auth.signUp({
-    email: email,
-    password: password,
+    email,
+    password,
     options: {
-      data: { name: name },
+      data: { name },
     },
   });
 
-  if (data) {
-   location.href = "./login.html"
-
+  if (error) {
+    alert(error.message);
+    console.error("Signup error:", error);
   } else {
-    console.log("Signup successful:", data);
+    alert("Signup successful! Redirecting to login page...");
+    location.href = "./login.html";
   }
 });
-
