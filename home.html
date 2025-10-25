@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      gap: 20px;
+      padding-top: 50px;
+    }
+
+    h1 {
+      color: #00bfff;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 300px;
+      padding: 0.8rem;
+      border: 1px solid #00bfff;
+      border-radius: 8px;
+      background-color: #111;
+      color: #fff;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      box-shadow: 0 0 10px #00bfff;
+      border-color: #33ccff;
+    }
+
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    label {
+      color: #00bfff;
+      margin: 0 8px;
+      font-weight: 500;
+    }
+
+    input[type="radio"] {
+      accent-color: #00bfff;
+      margin-left: 5px;
+    }
+
+    button {
+      background-color: #00bfff;
+      color: #000;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 0.8rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #33ccff;
+      transform: scale(1.05);
+    }
+
+    #logout{
+      background: transparent;
+      border: 1px solid #00bfff;
+      color: #00bfff;
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      padding: 0.6rem 1rem;
+    }
+
+    #logout-btn:hover {
+      background-color: #00bfff;
+      color: #000;
+    }
+
+    .priority-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <button id="logout" class="logout-btn">Logout</button>
+
+      <h1>Your Todo List</h1>
+
+  <input type="text" id="todo-input" placeholder="Add your todo" />
+
+  <div class="priority-group">
+    <label>High <input type="radio" name="Priority" value="High" /></label>
+    <label>Medium <input type="radio" name="Priority" value="Medium" /></label>
+    <label>Low <input type="radio" name="Priority" value="Low" /></label>
+  </div>
+
+  <textarea placeholder="Write description" id="description"></textarea>
+
+  <button id="add-todo">Add</button>
+  <!-- <button id="add-todo" id="show-todo">Show Todo</button> -->
+
+ 
+  <script type="module" src="fetch.js"></script>
+  <script type="module" src="logout.js"></script>
+</body>
+</html>

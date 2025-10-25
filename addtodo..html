@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            background: #0f0f0f;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 100px;
+        }
+        input[type="text"] {
+  background-color: #2929297a;
+  border: 2px solid #007bff;
+  color: #f1f1f1;
+  border-radius: 10px;
+  padding: 12px 18px;
+  width: 320px;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input[type="text"]:focus {
+  border-color: #1e90ff;
+  box-shadow: 0 0 12px #007bff;
+}
+
+#todos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 340px;
+}
+
+.todo-item {
+  background-color: #0f0f0f;
+  border-left: 4px solid #007bff;
+  padding: 14px 18px;
+  border-radius: 8px;
+  width: 100%;
+  transition: 0.3s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.4);
+}
+
+#Priority-select {
+  color: #1e90ff;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+    </style>
+</head>
+<body>
+    <div>
+          <input type="text" id="search-input" placeholder="Search by priority (High, Medium, Low) and press Enter" />
+
+  <div id="todos"></div>
+  <small id="Priority-select"></small>
+    </div>
+    <script src="addtodo.js" type="module"></script>
+</body>
+</html>

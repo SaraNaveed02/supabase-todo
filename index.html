@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signup Page</title>
+  <style>
+   * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    form {
+      background-color: rgba(155, 93, 229, 0.1);
+      border: 1px solid #33ccff;
+      border-radius: 16px;
+      padding: 2rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 350px;
+      box-shadow: 0 0 20px rgba(155, 93, 229, 0.4);
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-weight: 500;
+      color: #33ccff;
+      font-size: 0.95rem;
+    }
+
+    input {
+      padding: 0.7rem;
+      margin-top: 0.3rem;
+      border-radius: 8px;
+      border: 1px solid #33ccff;
+      background: #111;
+      color: #fff;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #00bfff;
+      box-shadow: 0 0 8px #33ccff;
+    }
+
+    button {
+      margin-top: 1rem;
+      background-color: #33ccff;
+      border: none;
+      border-radius: 8px;
+      color: #000;
+      font-weight: 600;
+      padding: 0.8rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #00bfff;
+      transform: scale(1.03);
+    }
+
+    h2 {
+      text-align: center;
+      color: #00bfff;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <form>
+    <h2>Sign Up</h2>
+    <label>
+      Name
+      <input type="text" id="name" placeholder="Enter your name" />
+    </label>
+    <label>
+      Email
+      <input type="email" id="email" placeholder="Enter your email" />
+    </label>
+    <label>
+      Password
+      <input type="password" id="password" placeholder="Password" />
+    </label>
+    <button type="submit" id="signup">Sign Up</button>
+  </form>
+
+  <script src="script.js" type="module"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</body>
+</html>
